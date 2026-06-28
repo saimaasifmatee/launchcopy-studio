@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaunchCopy Studio — AI Ecommerce Content Toolkit</title>
+  <meta name="description" content="Generate ecommerce product descriptions, ads, captions, SEO copy, and creative prompts with AI." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">LC</span>
+      <span>
+        <strong>LaunchCopy</strong>
+        <small>Studio</small>
+      </span>
+    </a>
+    <nav>
+      <a href="#tools">Tools</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <button class="ghost-btn" id="openKeyBtn">API Key</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">AI toolkit for ecommerce sellers</div>
+        <h1>Create product pages, ads, captions and prompts in minutes.</h1>
+        <p>LaunchCopy Studio helps Shopify and social media sellers generate high-converting content using their own Gemini API key. No server cost. No monthly hosting cost for the first version.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#generator">Start Generating</a>
+          <a class="secondary-btn" href="#pricing">View Free Plan</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="card-label">Example Output</p>
+        <h3>LED Face Mask</h3>
+        <ul>
+          <li>Product title + SEO meta</li>
+          <li>Facebook primary text</li>
+          <li>TikTok hooks and captions</li>
+          <li>Image + video prompts</li>
+        </ul>
+        <div class="mini-grid">
+          <span>Shopify</span><span>Meta Ads</span><span>TikTok</span><span>Pinterest</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Tools</p>
+        <h2>Everything a seller needs before launch</h2>
+      </div>
+      <div class="tool-grid">
+        <article><h3>Product Description</h3><p>Clean product copy with benefits, features and buyer-friendly wording.</p></article>
+        <article><h3>Ad Copy</h3><p>Facebook and Instagram primary text, headlines and CTA lines.</p></article>
+        <article><h3>Social Captions</h3><p>Instagram, TikTok and Pinterest captions with hashtags and keywords.</p></article>
+        <article><h3>Creative Prompts</h3><p>Image and video prompts for product ads, reels and thumbnails.</p></article>
+      </div>
+    </section>
+
+    <section id="generator" class="generator-section">
+      <div class="generator-panel">
+        <div class="section-head compact">
+          <p class="eyebrow">Generator</p>
+          <h2>Create your first output</h2>
+          <p>Add your Gemini API key from the API Key button first. The key stays inside your browser.</p>
+        </div>
+
+        <form id="copyForm" class="form">
+          <label>
+            Product Name
+            <input id="productName" placeholder="Example: LED Face Mask" required />
+          </label>
+          <label>
+            Product Features
+            <textarea id="features" rows="6" placeholder="Example: 7 LED colors, neck coverage, USB rechargeable, 15-minute auto shutoff" required></textarea>
+          </label>
+          <label>
+            Target Audience
+            <input id="audience" placeholder="Example: skincare buyers, women 18-45" />
+          </label>
+          <label>
+            Tone
+            <select id="tone">
+              <option>Professional</option>
+              <option>Luxury</option>
+              <option>Offer Style</option>
+              <option>Simple & Clear</option>
+              <option>Clickbait but Clean</option>
+            </select>
+          </label>
+          <label>
+            Output Type
+            <select id="outputType">
+              <option>Complete Ecommerce Launch Pack</option>
+              <option>Shopify Product Page</option>
+              <option>Facebook Ads Copy</option>
+              <option>Instagram Caption + Hashtags</option>
+              <option>Image Prompt</option>
+              <option>Video Prompt</option>
+            </select>
+          </label>
+          <button class="primary-btn full" type="submit">Generate Copy</button>
+        </form>
+      </div>
+
+      <div class="output-panel">
+        <div class="output-head">
+          <h3>Output</h3>
+          <button class="ghost-btn" id="copyBtn" type="button">Copy</button>
+        </div>
+        <pre id="output">Your generated content will appear here...</pre>
+      </div>
+    </section>
+
+    <section id="how" class="section split">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Simple workflow</h2>
+      </div>
+      <ol class="steps">
+        <li><strong>Enter API key</strong><span>User adds their own Gemini API key.</span></li>
+        <li><strong>Add product details</strong><span>Name, features, audience and tone.</span></li>
+        <li><strong>Generate content</strong><span>Copy the result and use it in Shopify, ads or social media.</span></li>
+      </ol>
+    </section>
+
+    <section id="pricing" class="section pricing">
+      <div class="price-card featured">
+        <p class="eyebrow">Start Free</p>
+        <h2>Rs. 0</h2>
+        <p>First version uses static hosting and the user’s own API key, so the project can start without hosting or AI billing.</p>
+        <ul>
+          <li>10 basic tools</li>
+          <li>Copy/paste outputs</li>
+          <li>Mobile-friendly PWA layout</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <p class="eyebrow">Future Paid</p>
+        <h2>Lifetime / Monthly</h2>
+        <p>Later you can add login, saved history, premium prompt packs and manual payments.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="keyDialog">
+    <form method="dialog" class="dialog-card">
+      <h3>Gemini API Key</h3>
+      <p>Paste your Gemini API key. It will be saved only in this browser using local storage.</p>
+      <input id="apiKeyInput" type="password" placeholder="Paste API key here" />
+      <div class="dialog-actions">
+        <button class="secondary-btn" value="cancel">Cancel</button>
+        <button class="primary-btn" id="saveKeyBtn" value="default">Save Key</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <span>© 2026 LaunchCopy Studio</span>
+    <span>Built for ecommerce creators</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
